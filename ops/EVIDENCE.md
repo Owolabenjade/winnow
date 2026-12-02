@@ -50,3 +50,21 @@ Method: Event page, Enter Hackathon Space, then the "Celo · Add wallet" panel o
 Result: "Required for this event · Celo mainnet · your entry" shows the tag celo_544a8f82d6ed; the panel also asks for the agent wallet ("Keep the same one for the whole event: your score is tied to it"), not yet saved
 Label: OBSERVED
 Limits: the tag has not been used in a transaction or checked with verifyTx
+
+## E-005: The repository is public on GitHub
+Date (UTC): 2026-12-02T14:27Z
+Commit: 36a07c2
+Environment: Windows 11, git in Git Bash, GitHub REST API through curl
+Method: `git push -u origin main` to https://github.com/Owolabenjade/winnow, then GET /repos/Owolabenjade/winnow and /repos/Owolabenjade/winnow/commits?per_page=3
+Result: visibility public; commits 36a07c2, 05aa140 and cdca26e by Owolabenjade; ops/ files listed; a scan of tracked files for private data found nothing
+Label: OBSERVED
+Limits: the project is not registered on Loops House yet, so the review bot does not see it
+
+## E-006: Live read-only checks of the sponsor SDKs and services
+Date (UTC): 2026-12-02T14:35Z
+Commit: 36a07c2 (no app code; the probe ran in a scratch folder)
+Environment: Windows 11, Node 22.20.0; @altananetwork/sdk 1.2.0, @selfxyz/agent-sdk 0.3.1, @celo/attribution-tags 0.7.0, @x402/express, core, evm and fetch 2.33.0, express 5.3.0, viem 2.58.8; forno.celo.org and forno.celo-sepolia.celo-testnet.org
+Method: one probe script: toDataSuffix and fromDataSuffix on celo_544a8f82d6ed; Altana attributionCodes and attributionTag with appCode celo_544a8f82d6ed, decoded with fromDataSuffix; selfProofProvider() and hasHumanProof(1) on both Self registries; Altana createClient({ chains: [CELO] }).feeCurrencies(); an Express server with paymentMiddleware for POST /reports at 1 USD₮ on eip155:42220 through https://api.x402.celo.org, called without payment. Also eth_getCode on the ERC-8004 registries, GET agent-api.self.xyz/api/agent/info/{42220,11142220}/1 and GET api.x402.celo.org/api/config
+Result: our suffix 0x63656c6f5f353434613866383264366564110080218021802180218021802180218021 decodes to codes ["celo_544a8f82d6ed"], schema 0; Altana's tag decodes to ["altana","celo_544a8f82d6ed"]. Self proof providers 0x5E61c3051Bf4115F90AacEAE6212bc419f8aBB6c (Sepolia) and 0x4b036aFD959B457A208F676cf44Ea3ef73Ea3E3d (mainnet); agent 1 has a human proof on both. Altana's Celo relay lists CELO, EURm, USAT, USDC and more as fee tokens. The unpaid request returned 402 with x402Version 2, amount 1000000, asset USD₮, extra Tether USD / 1. The ERC-8004 identity and reputation registries return 130 bytes of code on mainnet (0x8004A169…, 0x8004BAa1…) and Sepolia (0x8004A818…, 0x8004B663…); Altana's ERC8004_ADDRESSES[42220] is 0x8004A169…. The Self agent API answers for both chains. Facilitator free credits: 100 on mainnet, 1,000 on testnet
+Label: OBSERVED
+Limits: no transaction sent, no payment settled, no wallet or agent created; the fee-token list was read to 600 characters, so USD₮ in it is not confirmed

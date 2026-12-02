@@ -17,7 +17,7 @@ Scores, prize math and competitor notes live in ops/private/research-notes.md.
 | Office hours | Thursdays 12:00 GMT | event page | 2026-12-02 |
 
 ## Rules and deliverables checklist
-- [ ] Public GitHub repo at registration (rules)
+- [x] Public GitHub repo at registration (rules): https://github.com/Owolabenjade/winnow (E-005); registration pending (I-007)
 - [ ] ERC-8004 identity; Self Agent ID recommended (rules)
 - [ ] ERC-8021 attribution tag, @celo/attribution-tags, on every counted transaction; cannot be added later (rules)
 - [ ] Independent users are wallets outside the team that we did not fund; sponsored gas is not a builder contribution (rules)

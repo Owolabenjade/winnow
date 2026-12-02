@@ -1,36 +1,41 @@
 # STATE
 
-Updated (UTC): 2026-12-02T10:45Z
-Verified at commit: none
-Phase: foundation done; tracer bullet next
+Updated (UTC): 2026-12-02T14:38Z
+Verified at commit: 36a07c2
+Phase: foundation done; dependency checks mostly done; tracer bullet next
 
 Overwrite this file at every handoff and keep it under 60 lines. It describes the present only; history lives in git, DECISIONS and EVIDENCE. Every line under "Works now" cites an evidence ID.
 
 ## Works now
 - No product code yet.
-- Celo's x402 facilitator is live and lists USD₮ on mainnet (E-001).
-- The Self Agent ID registry contract is deployed on mainnet (E-002).
-- @selfxyz/agent-sdk 0.3.1 is published (E-003).
+- The repo is public at https://github.com/Owolabenjade/winnow (E-005).
+- Celo's x402 facilitator returns a correct 1 USD₮ challenge through @x402/express 2.33.0 (E-001, E-006).
+- Self's registries answer on mainnet and Celo Sepolia, and so does the judges' agent lookup (E-002, E-006).
+- Our attribution tag encodes and decodes, also inside Altana's tag (E-006).
+- The ERC-8004 registries are deployed on Celo mainnet and Sepolia; Altana's Celo relay answers (E-006).
 
 ## Broken or known issues
 - None recorded.
 
 ## In progress
-- I-001 Verify critical dependencies (agent).
+- I-001 Verify critical dependencies (agent): left are the mock-passport agent (I-004), hosting (I-002) and the faucets (I-014).
+- I-007 Register the project on Loops House (human).
 
 ## Next action
-1. Agent: build plan and stack choice (I-002), then the tracer bullet: demo steps 2 and 3 on a public URL.
-2. Human: install the Self app and scan the QR I prepare, using a mock passport on Self's test network; no personal data (I-004, D-005).
-3. Human: enroll the project on Loops House and get the attribution app code (I-003).
-4. Human: send the Oak Network message (I-005) and give the go to publish the repo (I-007).
+1. Human: register the project at https://www.loops.house/agents-open-for-business/playground/submit and stop at Review (I-007).
+2. Human: yes or no to creating the project's Altana wallet (admin key kept outside the repo) and the x402 API key (I-003, I-013).
+3. Agent: then hand over the wallet address for Loops House, and build the tracer bullet (I-002).
+4. Human: send the Oak message (I-005); install the Self app (I-004).
 
 ## Blockers and waiting on
-- No mainnet transaction may go out before the tag celo_544a8f82d6ed is wired and the PayTo address is saved in Loops House (I-003, E-004).
+- No mainnet transaction before the PayTo and agent wallet is saved in Loops House (I-003, E-004).
+- Settling an x402 payment needs the facilitator API key (I-013).
 - Demo step 3 needs a test-network agent from a mock passport (I-004).
-- The Self track needs a real passport scan; declined for now, decision before the freeze (I-012, D-005).
+- The Self track needs a real passport scan; declined for now (I-012, D-005).
 
 ## Open unknowns
-- ERC-8004 registry address on Celo, and whether Self Agent ID registration counts as the ERC-8004 identity.
-- Which x402 v2 seller package to use; hosting and storage.
+- Hosting and storage (I-002).
+- Altana's Keystore registration fee in CELO: quote it before funding.
+- Faucet amounts at app.faucetdrops.io (I-014).
+- The submission form's fields after step 1.
 - Whether Oak Network's docs on a vercel.app domain are official.
-- The submission form's fields.

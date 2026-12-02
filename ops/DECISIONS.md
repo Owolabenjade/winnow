@@ -41,3 +41,11 @@ Context: The human will not use critical personal information, theirs or a third
 Decision: Identity runs on Self's test network with a mock passport, so no real person's data is used. Money runs on Celo mainnet: x402 deposits, the Altana refund agent and the revoke. Altana is the main track. The Self track is entered only if the human opts in to a real passport scan before the feature freeze; switching the verifier to mainnet is a network setting.
 Alternatives: A real scan now (declined); a third party's passport (declined); dropping Self (would remove the product's core).
 Consequences: Public copy states that identities in the demo come from Self's test network with a mock passport (C-003). If the Self track stays out, the second track slot is open; Stablecoin Corridors would need bounty payouts in local stablecoins, which is a separate decision. Real reporters on a live program would verify on their own phones; Winnow receives only the proof.
+
+## D-006: x402 seller package and the verifier's sybil setting
+Date (UTC): 2026-12-02T14:38Z
+Status: accepted (agent, within I-001)
+Context: The deposit needs an x402 seller package, and the per-person limit needs the human's nullifier from Self's verifier.
+Decision: Use @x402/express 2.33.0 with Celo's hosted facilitator, as Celo's x402 docs show. Run SelfAgentVerifier with a small sybil limit (3 agents per person), not 0.
+Alternatives: @altananetwork/x402-server 0.4.0 (settles by itself, so payments would skip Celo's facilitator, which the Self track asks for); sybilLimit(0) as the event page suggests for testing (the verifier then returns nullifier 0, which removes the per-person limit).
+Consequences: The server needs a facilitator API key (I-013). One person can back at most 3 agents at Winnow; all of them share one report quota.
