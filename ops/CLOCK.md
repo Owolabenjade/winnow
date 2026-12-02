@@ -28,4 +28,4 @@ Sleep, travel, classes, work. Plan the gates around these.
 | Start (UTC) | End (UTC) | Who | Did | Next |
 |---|---|---|---|---|
 | 2026-12-02T05:00Z | 2026-12-02T10:45Z | human + Claude | Event research, problem-first today test (Nigeria pass, then worldwide), Gate A (bug-report gate), Gate B (Winnow), foundation init. Start time approximate | I-001 dependencies, I-002 tracer bullet |
-| 2026-12-02T14:20Z | 2026-12-02T14:40Z | human + Claude | Repo public (E-005); dependency checks (E-006); D-006 | Human: Loops House registration, go for the wallet and API key; agent: tracer bullet |
+| 2026-12-02T14:20Z | 2026-12-02T14:50Z | human + Claude | Repo public (E-005); dependency checks (E-006); D-006; project wallet and x402 key (E-007, E-008, D-007) | Human: save the wallet in Loops House, fund about 20 CELO, go for Vercel; agent: tracer bullet |

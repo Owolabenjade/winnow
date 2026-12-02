@@ -68,3 +68,21 @@ Method: one probe script: toDataSuffix and fromDataSuffix on celo_544a8f82d6ed; 
 Result: our suffix 0x63656c6f5f353434613866383264366564110080218021802180218021802180218021 decodes to codes ["celo_544a8f82d6ed"], schema 0; Altana's tag decodes to ["altana","celo_544a8f82d6ed"]. Self proof providers 0x5E61c3051Bf4115F90AacEAE6212bc419f8aBB6c (Sepolia) and 0x4b036aFD959B457A208F676cf44Ea3ef73Ea3E3d (mainnet); agent 1 has a human proof on both. Altana's Celo relay lists CELO, EURm, USAT, USDC and more as fee tokens. The unpaid request returned 402 with x402Version 2, amount 1000000, asset USD₮, extra Tether USD / 1. The ERC-8004 identity and reputation registries return 130 bytes of code on mainnet (0x8004A169…, 0x8004BAa1…) and Sepolia (0x8004A818…, 0x8004B663…); Altana's ERC8004_ADDRESSES[42220] is 0x8004A169…. The Self agent API answers for both chains. Facilitator free credits: 100 on mainnet, 1,000 on testnet
 Label: OBSERVED
 Limits: no transaction sent, no payment settled, no wallet or agent created; the fee-token list was read to 600 characters, so USD₮ in it is not confirmed
+
+## E-007: The project wallet exists and its first action is quoted
+Date (UTC): 2026-12-02T14:45Z
+Commit: 41a41c3 (the scripts ran in a scratch folder)
+Environment: Windows 11, Node 22.20.0, @altananetwork/sdk 1.2.0, viem 2.58.8, relay.altana.network, Celo mainnet
+Method: generatePrivateKey() written to ~/.winnow/secrets.env (outside the repo) before use; createClient({ chains: [CELO] }).createWallet({ signer }) twice; privateKeyToAccount(key).address; client.quoteGrantSession for a refund-agent session (calls to USD₮ only, spend cap 5 USD₮ a day, expiry 5 days), which signs and sends nothing
+Result: wallet 0x75f074c6DD0FBEaef4F729Daa42f369B3A533AE2, the same on re-create and equal to the admin key's address. Quote: account line value 9438819289514329843 wei (the 9.44 CELO registration fee, charged twice on a first grant); relay message "needs about 18.877638 CELO, you have 0 CELO"; complete false
+Label: OBSERVED
+Limits: nothing on chain yet; the relay fee on top is not itemized; the key exists only on this PC, with no backup
+
+## E-008: The x402 facilitator API key works for the project wallet
+Date (UTC): 2026-12-02T14:44Z
+Commit: 41a41c3
+Environment: Windows 11, Node 22.20.0, viem 2.58.8; x402.celo.org dashboard API and api.x402.celo.org
+Method: GET x402.celo.org/api/keys/github/start (answer github_gate_disabled, "This deployment does not require GitHub"); GET /api/keys/nonce; the dashboard's sign-in message signed with the project wallet's key (personal_sign, no gas); POST /api/keys; the key saved to the secrets file without printing it. Then POST api.x402.celo.org/settle with body {} without and with the key, and GET /api/account for the wallet
+Result: mainnetGrant "granted", balances 100 settlements on mainnet and 1,000 on testnet. /settle without the key: 401 "Missing X-API-Key"; with it: 400 "The request names no asset" (authenticated, nothing settled). The account exists with the same balances
+Label: OBSERVED
+Limits: no real settlement yet

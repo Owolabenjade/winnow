@@ -49,3 +49,11 @@ Context: The deposit needs an x402 seller package, and the per-person limit need
 Decision: Use @x402/express 2.33.0 with Celo's hosted facilitator, as Celo's x402 docs show. Run SelfAgentVerifier with a small sybil limit (3 agents per person), not 0.
 Alternatives: @altananetwork/x402-server 0.4.0 (settles by itself, so payments would skip Celo's facilitator, which the Self track asks for); sybilLimit(0) as the event page suggests for testing (the verifier then returns nullifier 0, which removes the per-person limit).
 Consequences: The server needs a facilitator API key (I-013). One person can back at most 3 agents at Winnow; all of them share one report quota.
+
+## D-007: One project wallet for every role
+Date (UTC): 2026-12-02T14:47Z
+Status: accepted (the human said yes to creating the wallet and the API key; the agent chose the layout)
+Context: Loops House ties the score to one agent wallet for the whole event; x402 settlements carry no tag, so the PayTo address is what counts them; the x402 dashboard needs a wallet signature; Altana XP goes to the wallet registered on the Keystore.
+Decision: One Altana wallet, 0x75f074c6DD0FBEaef4F729Daa42f369B3A533AE2, is the Loops House agent wallet, the x402 PayTo address, the refund agent's wallet with its ERC-8004 identity, and the x402 facilitator account. Its admin key lives in ~/.winnow/secrets.env, outside the repo; the server will hold only a session key.
+Alternatives: a separate key for the facilitator account (one more secret, no gain); the human's own browser wallet (mixes personal funds with the project and needs their signature each time).
+Consequences: The admin key never goes to the server or the repo. Losing this PC loses the key; the wallet will hold a few dollars. The first grant needs about 20 CELO (E-007).
