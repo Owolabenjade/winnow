@@ -20,13 +20,14 @@ Overwrite this file at every handoff and keep it under 60 lines. It describes th
 
 ## Next action
 1. Agent: build plan and stack choice (I-002), then the tracer bullet: demo steps 2 and 3 on a public URL.
-2. Human: confirm a passport with a chip and an NFC phone, then register a reporter agent in Self (I-004).
+2. Human: install the Self app and scan the QR I prepare, using a mock passport on Self's test network; no personal data (I-004, D-005).
 3. Human: enroll the project on Loops House and get the attribution app code (I-003).
 4. Human: send the Oak Network message (I-005) and give the go to publish the repo (I-007).
 
 ## Blockers and waiting on
 - No mainnet transaction may go out before the attribution tag is wired (I-003).
-- Demo step 3 cannot run on mainnet without a verified human (I-004).
+- Demo step 3 needs a test-network agent from a mock passport (I-004).
+- The Self track needs a real passport scan; declined for now, decision before the freeze (I-012, D-005).
 
 ## Open unknowns
 - ERC-8004 registry address on Celo, and whether Self Agent ID registration counts as the ERC-8004 identity.
