@@ -25,7 +25,7 @@ Overwrite this file at every handoff and keep it under 60 lines. It describes th
 4. Human: send the Oak Network message (I-005) and give the go to publish the repo (I-007).
 
 ## Blockers and waiting on
-- No mainnet transaction may go out before the attribution tag is wired (I-003).
+- No mainnet transaction may go out before the tag celo_544a8f82d6ed is wired and the PayTo address is saved in Loops House (I-003, E-004).
 - Demo step 3 needs a test-network agent from a mock passport (I-004).
 - The Self track needs a real passport scan; declined for now, decision before the freeze (I-012, D-005).
 

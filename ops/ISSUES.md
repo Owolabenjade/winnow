@@ -8,11 +8,11 @@ If the team also uses GitHub Issues, put the GitHub number in the Title cell and
 |---|---|---|---|---|---|---|
 | I-001 | Verify critical dependencies | agent | doing | M1 | Every critical row in DEPENDENCIES is verified with evidence | |
 | I-002 | Tracer bullet: pick stack and hosting, deploy the intake | agent | todo | M1 | Smoke check passes on a public URL with a mainnet deposit transaction | |
-| I-003 | Loops House enrollment and attribution app code, wired before the first mainnet transaction | human (enroll), agent (wire) | todo | M1 | verifyTx decodes our tag on the first deposit | |
+| I-003 | Attribution: entry tag issued (E-004); save the agent wallet and PayTo address in Loops House, wire the tag, before the first counted transaction | human (save wallet), agent (wire) | todo | M1 | verifyTx decodes our tag on our first tagged transaction; PayTo address saved | |
 | I-004 | Reporter agent on Self's test network from a mock passport (no personal data); agent prepares the QR, human scans it in the Self app | human | todo | M1 | The test-network agentId reads as human-backed through the SDK | |
 | I-005 | Ask Oak Network to list Winnow as an optional route (draft in ops/private/outreach.md) | human | todo | M3 | Oak replies and the link is on their bounty page | |
 | I-006 | Two backup named users with self-run stablecoin bounties | agent | todo | M3 | Two programs with a public contact recorded | |
-| I-007 | Publish the repo on GitHub and register it on Loops House | human (go), agent (push) | todo | M1 | Public repo URL and Loops House project page | |
+| I-007 | Publish the repo on GitHub and register it on Loops House (Submit: step 1, the repo link), before the bot review on Fri 4 Dec | human (create repo, fill form), agent (push) | todo | M1 | Public repo URL and Loops House project page | |
 | I-008 | Per-person limit: a second agent of the same human is blocked | agent | todo | M2 | Demo step 4 runs on mainnet | |
 | I-009 | Team actions and refund agent: valid or junk, Altana session key, revoke | agent | todo | M2 | Demo steps 5 and 6 run on mainnet | |
 | I-010 | ERC-8004 identity for Winnow | agent | todo | M2 | Registry read shows Winnow's identity | |

@@ -42,7 +42,9 @@ Scores, prize math and competitor notes live in ops/private/research-notes.md.
 - Self lists a "Know-Your-Agent Gateway": a gateway or x402 seller that serves, prices or rate-limits agents by whether a real, unique person stands behind them. Winnow applies that to one user and one job, bug-bounty intake. Self's demo tip: show the rejection.
 - Self: testnet takes mock passports only and mainnet takes real ones; the verifier allows one agent per person by default (use .sybilLimit(0) while testing); verify the raw request body.
 - Altana: session keys with a per-token spend cap, a contract allowlist and an expiry, recorded in the Keystore on Celo; one transaction revokes.
-- Textile FX live corridors on Celo, each with USD₮: cNGN, wARS, wBRL, wMXN, wCOP, COPM, IDRX, VGBP, VCHF and G$. Textile's bank ramp is NGN only and runs on BSC and Base.
+- The event's listed corridors are USD₮ with cNGN, IDRX, wARS, wBRL, wMXN and wCOP (event page). Textile also lists COPM, VGBP, VCHF and G$ on Celo, but the track names only those six. Textile's bank ramp is NGN only and runs on BSC and Base.
+- Attribution (event FAQ, read 2026-12-02): the entry tag is issued at enrollment; x402 payments carry no tags yet, so x402 sellers register their PayTo address instead; the agent wallet saved in Loops House stays the same for the whole event.
+- AskBots reviews every registered project on 24 Nov and 4 Dec, posted as GitHub issues on the repo (event page).
 
 ## Problems and the today test
 | Problem | Who has it | What they do today | Why that fails (evidence) | What the sponsor tech changes | Verdict |

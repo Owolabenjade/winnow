@@ -41,3 +41,12 @@ Method: `npm view @selfxyz/agent-sdk version time.modified`
 Result: version 0.3.1, time.modified 2026-11-30T13:31:00.359Z
 Label: OBSERVED
 Limits: not installed or run
+
+## E-004: Loops House entry attribution tag is issued
+Date (UTC): 2026-12-02T11:20Z (approximate)
+Commit: 05aa140
+Environment: the human's Chrome, signed in to Loops House
+Method: Event page, Enter Hackathon Space, then the "Celo · Add wallet" panel on the playground
+Result: "Required for this event · Celo mainnet · your entry" shows the tag celo_544a8f82d6ed; the panel also asks for the agent wallet ("Keep the same one for the whole event: your score is tied to it"), not yet saved
+Label: OBSERVED
+Limits: the tag has not been used in a transaction or checked with verifyTx
