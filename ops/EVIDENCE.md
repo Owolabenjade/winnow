@@ -122,3 +122,12 @@ Method: the human scanned agent B's QR link with the same mock passport; `regist
 Result: agent B is #119, address 0xF2231cDD6e799A2F6CA86D9f116036e890F5f619, stage onchain_verified. Both agents have the same nullifier, sameHuman returns true, and the human has 2 agents, within the verifier's limit of 3. The live site answered agent B with 402 and the deposit challenge
 Label: OBSERVED
 Limits: the shared two-report limit itself runs only once agent A has two open reports, which needs USD₮ at agent A (I-008)
+
+## E-013: The event faucets drip too little for the grant and the deposits; today's grant quote
+Date (UTC): 2026-12-04T23:03Z
+Commit: bf60238
+Environment: app.faucetdrops.io in the human's Chrome (read only: no code entered, nothing claimed); @altananetwork/sdk 1.2.0 quoteGrantSession, which signs and sends nothing; api.coingecko.com simple price
+Method: opened the two event faucets from the Celo faucet list and read their pages; quoted the refund agent's grant with the exact permissions in scripts/grant-refund-agent.mjs; read the CELO and USD₮ prices
+Result: "Celo Agentic Hackathons - CELO" (app.faucetdrops.io/faucet/celo-agentic-hackathons-celo-3585) drips 0.25 CELO per wallet; "Celo Agentic Hackathons - USDT" (…/celo-agentic-hackathons-usdt-c654) drips 0.1 USD₮. Both use a drop code entered on the faucet page, then the "Drip Tokens" button, and end about 2 days 10 hours after this check. The grant quote: "needs about 23.882401 CELO", two Keystore registrations at 11.94 CELO each, oracle-priced in USD and paid only in CELO (Altana docs). CELO 0.0459 USD (₦62.34); USD₮ 0.9989 USD (₦1,355.97)
+Label: OBSERVED
+Limits: the fee moves with the CELO price; the faucets' per-wallet claim rules were read from the page, not tested

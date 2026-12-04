@@ -1,6 +1,6 @@
 # STATE
 
-Updated (UTC): 2026-12-04T22:52Z
+Updated (UTC): 2026-12-04T23:05Z
 Verified at commit: c80c686
 Phase: tracer bullet in progress (gates moved by D-009); next gate is the feature freeze, Sun 6 Dec 06:00Z
 
@@ -24,19 +24,16 @@ Overwrite this file at every handoff and keep it under 60 lines. It describes th
 - I-003 Human saves the project wallet in Loops House.
 
 ## Next action
-1. Human: save the wallet in Loops House (I-003); send about 25 CELO to it (I-014).
-3. Human: send 2 USD₮ to agent A and 1 to agent B (I-014).
+1. Human: buy about 30 CELO for the project wallet and 3 USD₮ for agent A (I-014); the faucets drip only 0.25 CELO and 0.1 USD₮ (E-013). The wallet is saved in Loops House (I-003).
 4. Agent: run step 3 with `node scripts/report.mjs <site> REPORTER_A_KEY ...`, record the deposit hash, then step 4 with agent B.
 5. Agent: after the wallet is saved and funded, run `node scripts/grant-refund-agent.mjs <site>` (the first tagged transaction), check it with verifyTx, and add REFUND_SESSION and REFUND_SESSION_KEY to Vercel; then steps 5 and 6.
-6. Human: register the project (I-007); Oak message (I-005).
+6. Human: send the Oak message (I-005). The submission form needs the video and the mainnet hashes first: answers are drafted in ops/SUBMISSION.md (I-007).
 
 ## Blockers and waiting on
-- I-001 waits on the human: the faucet (I-014).
 - No mainnet transaction before the wallet is saved in Loops House (I-003, E-004).
-- The first grant needs about 18.9 CELO (E-007).
+- The first grant needs about 23.9 CELO today (E-013), paid only in CELO.
 - The Self track needs a real passport scan; declined for now (I-012, D-005).
 
 ## Open unknowns
-- Faucet amounts (I-014).
 - Whether execute on Celo ever returns PENDING in practice (the refund then stays "refunding" for a manual check).
 - The submission form's fields after step 1.
