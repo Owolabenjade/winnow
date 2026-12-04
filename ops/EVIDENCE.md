@@ -113,3 +113,12 @@ Method: the human scanned agent A's QR link with a mock passport; the background
 Result: stage onchain_verified, agentId 118, address 0xDD814D3099ba7AEAeD79865728758c109b2a2e41. The Self API shows isVerified true, hasHumanProof true, strength "passport", proof valid until 2027-12-04, credentials nationality null, olderThan 0, ofac all false. The live site answered 402 with exact, eip155:42220, amount 1000000, asset USD₮ and payTo 0x75f0…3AE2. So the Self signature checks out on Vercel with the body intact, the per-person count passes, and the deposit route answers
 Label: OBSERVED
 Limits: no deposit paid yet: agent A holds no USD₮, and the wallet is not yet saved in Loops House (I-003); agent B is not registered yet
+
+## E-012: Agent B is registered by the same person, and the registry links both agents
+Date (UTC): 2026-12-04T22:52Z
+Commit: b7222b7 (live deployment at c80c686)
+Environment: Celo Sepolia registry 0x043DaCac8b0771DD5b444bCC88f2f8BBDBEdd379 through forno; https://winnow-blush.vercel.app
+Method: the human scanned agent B's QR link with the same mock passport; `register wait` returned; the key went into the secrets file as REPORTER_B_KEY without printing. Registry reads: getHumanNullifier(118) and getHumanNullifier(119), sameHuman(118, 119), getAgentCountForHuman(nullifier). Then one unpaid POST /api/reports signed by agent B
+Result: agent B is #119, address 0xF2231cDD6e799A2F6CA86D9f116036e890F5f619, stage onchain_verified. Both agents have the same nullifier, sameHuman returns true, and the human has 2 agents, within the verifier's limit of 3. The live site answered agent B with 402 and the deposit challenge
+Label: OBSERVED
+Limits: the shared two-report limit itself runs only once agent A has two open reports, which needs USD₮ at agent A (I-008)
