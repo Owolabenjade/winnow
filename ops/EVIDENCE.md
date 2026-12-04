@@ -86,3 +86,21 @@ Method: GET x402.celo.org/api/keys/github/start (answer github_gate_disabled, "T
 Result: mainnetGrant "granted", balances 100 settlements on mainnet and 1,000 on testnet. /settle without the key: 401 "Missing X-API-Key"; with it: 400 "The request names no asset" (authenticated, nothing settled). The account exists with the same balances
 Label: OBSERVED
 Limits: no real settlement yet
+
+## E-009: Winnow runs on a public URL, and an unverified agent is turned away
+Date (UTC): 2026-12-04T21:42Z
+Commit: c80c686 (the Vercel production deployment built from the push)
+Environment: Vercel, Express zero-config on the nodejs22.x runtime, private Blob store winnow-reports; local Windows 11, Node 22.20.0
+Method: `npm test` (4 tests). `vercel link`, `vercel blob create-store winnow-reports --access private`, `vercel env add` for X402_API_KEY and TEAM_TOKEN (values piped from ~/.winnow/secrets.env, never printed), `vercel deploy --prod`, then `git push`. Against https://winnow-blush.vercel.app: GET / with redirects followed, GET /api/program, GET /api/reports, GET /api/team/reports without a token, and `node scripts/report.mjs <site> --unverified ...`, which signs with a fresh key that no human backs
+Result: 4 tests pass. The first deploys failed on every route with ERR_REQUIRE_ESM: Vercel's module loader cannot require() @noble/ed25519, which @selfxyz/agent-sdk requires. It failed on nodejs26.x and again on nodejs22.x; seeding the require cache with the ES module before importing the SDK fixed it. Now: the page answers 200 at /index.html; /api/program answers 200 with payTo 0x75f0…3AE2, deposit 1000000, openLimit 2, selfNetwork testnet and refundAgent null; /api/reports answers 200 with []; the team route answers 401; the unverified agent gets 401 {"error":"Agent not verified on-chain"}
+Label: OBSERVED
+Limits: the verifier recovers the signer from the signature and does not compare it with a claimed address. This 401 therefore does not prove that the signed body reaches the verifier unchanged on Vercel; only a verified agent will. The 402 and deposit path has not run on the deployment
+
+## E-010: Two test-network agent registrations wait for a mock-passport scan
+Date (UTC): 2026-12-04T21:40Z
+Commit: c80c686
+Environment: self-agent CLI from @selfxyz/agent-sdk 0.3.1; Celo Sepolia registry 0x043DaCac8b0771DD5b444bCC88f2f8BBDBEdd379
+Method: `self-agent register init --mode wallet-free --network testnet --ttl-minutes 720`, run twice with session files in .self/ (gitignored), then `register open` for each; decoded each QR link's payload
+Result: agent A 0xDD814D3099ba7AEAeD79865728758c109b2a2e41 and agent B 0xF2231cDD6e799A2F6CA86D9f116036e890F5f619. Every disclosure is off: minimumAge 0, and ofac, nationality, name, date_of_birth, gender and issuing_state false. Endpoint staging_celo. Links valid until 2026-12-05T09:40Z. `register wait` runs in the background for both
+Label: OBSERVED
+Limits: nothing is registered until the human scans; the agent keys exist only in .self/ on this PC

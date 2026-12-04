@@ -15,9 +15,9 @@ Kickoff is the start of the fresh-code window ("code written from 20 Nov"). Work
 |---|---|---|
 | Research done | 2026-12-02T10:30Z | Gate A pick and Gate B thesis and name done; remaining critical dependencies are verified in I-001 |
 | Tracer bullet | 2026-12-03T12:00Z | Demo path steps 2 and 3 run on a public URL, before the bot review round 2 on Fri 4 Dec |
-| Feature freeze | 2026-12-05T09:00Z | No new features after this; fixes, states, polish and docs only |
-| Video recorded | 2026-12-05T18:00Z | Final cut uploaded and plays logged out |
-| Submitted | 2026-12-06T09:00Z | Platform shows submitted; evidence recorded |
+| Feature freeze | 2026-12-06T06:00Z | No new features after this; fixes, states, polish and docs only (moved by D-009) |
+| Video recorded | 2026-12-06T15:00Z | Final cut uploaded and plays logged out (moved by D-009) |
+| Submitted | 2026-12-06T21:00Z | Platform shows submitted; evidence recorded (moved by D-009) |
 
 ## Unavailable blocks
 Sleep, travel, classes, work. Plan the gates around these.
@@ -29,3 +29,4 @@ Sleep, travel, classes, work. Plan the gates around these.
 |---|---|---|---|---|
 | 2026-12-02T05:00Z | 2026-12-02T10:45Z | human + Claude | Event research, problem-first today test (Nigeria pass, then worldwide), Gate A (bug-report gate), Gate B (Winnow), foundation init. Start time approximate | I-001 dependencies, I-002 tracer bullet |
 | 2026-12-02T14:20Z | 2026-12-02T14:50Z | human + Claude | Repo public (E-005); dependency checks (E-006); D-006; project wallet and x402 key (E-007, E-008, D-007) | Human: save the wallet in Loops House, fund about 20 CELO, go for Vercel; agent: tracer bullet |
+| 2026-12-04T21:09Z | 2026-12-04T21:50Z | human + Claude | Deadline check; human said yes to Vercel; intake built, reviewed and deployed at https://winnow-blush.vercel.app (E-009); two agent registrations wait for a scan (E-010); D-008, D-009 | Human: save the wallet, fund about 25 CELO, scan both QR links with a mock passport, send USD₮ to the agents; agent: first deposit (step 3), then the grant |

@@ -11,7 +11,7 @@ Change this plan only through a DECISION entry. Keep it to one screen.
 ## Demo path
 The single flow that must work every time. Everything else is optional.
 1. A security team's bug-bounty page links to its Winnow intake (first target: Oak Network). The intake states the rules: a verified person or a human-backed agent, 2 open reports per person, a 1 USD₮ deposit refunded when the report is valid.
-2. An AI agent with no verified human behind it submits a report and is turned away (HTTP 403 with the reason).
+2. An AI agent with no verified human behind it submits a report and is turned away (HTTP 401 with the reason, D-008).
 3. A reporter's agent registered with Self Agent ID submits. Winnow checks the human proof with SelfAgentVerifier, answers 402, and the agent pays the deposit over x402 through Celo's facilitator, attribution-tagged. The report is accepted and only the team can read it. Until the human opts in to a real passport scan (D-005), the agent is registered on Self's test network with a mock passport.
 4. The same person files again from a second agent and is blocked: both agents share one per-person limit.
 5. The team marks one report valid and one junk. Winnow's refund agent returns the valid deposit from an Altana wallet under a session key (spend cap, allowlist, expiry); the junk deposit stays.
@@ -20,7 +20,7 @@ The single flow that must work every time. Everything else is optional.
 ## Milestones
 | ID | Milestone | Done when (observable) | Gate | Status |
 |---|---|---|---|---|
-| M1 | Tracer bullet | Steps 2 and 3 on a public URL: an unverified agent gets 403; a Self-verified agent (test network, mock passport) gets 402, pays 1 USD₮ on Celo mainnet with the attribution tag, and its report is stored; smoke check passes | Tracer bullet | todo |
+| M1 | Tracer bullet | Steps 2 and 3 on a public URL: an unverified agent gets 401; a Self-verified agent (test network, mock passport) gets 402, pays 1 USD₮ on Celo mainnet with the attribution tag, and its report is stored; smoke check passes | Tracer bullet | doing |
 | M2 | Core | Steps 4 to 6 work on mainnet; Winnow has an ERC-8004 identity | Feature freeze | todo |
 | M3 | Hardened | A named team outside ours links Winnow from its bounty page; at least one deposit from a wallet outside the team; loading, empty and error states on the demo path | Video recorded | todo |
 | M4 | Shipped | README, video, X post and submission done; pre-submission checks pass; platform shows submitted | Submitted | todo |

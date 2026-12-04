@@ -57,3 +57,31 @@ Context: Loops House ties the score to one agent wallet for the whole event; x40
 Decision: One Altana wallet, 0x75f074c6DD0FBEaef4F729Daa42f369B3A533AE2, is the Loops House agent wallet, the x402 PayTo address, the refund agent's wallet with its ERC-8004 identity, and the x402 facilitator account. Its admin key lives in ~/.winnow/secrets.env, outside the repo; the server will hold only a session key.
 Alternatives: a separate key for the facilitator account (one more secret, no gain); the human's own browser wallet (mixes personal funds with the project and needs their signature each time).
 Consequences: The admin key never goes to the server or the repo. Losing this PC loses the key; the wallet will hold a few dollars. The first grant needs about 20 CELO (E-007).
+
+## D-008: Host on Vercel with a private Vercel Blob store
+Date (UTC): 2026-12-04T21:42Z
+Status: accepted (the human said yes to Vercel on 2026-12-04; the agent chose the details)
+Context: I-002 needs a public URL and a place to keep reports. The Vercel CLI on this PC is signed in to the human's account.
+Decision: One Express app (server.js) on Vercel's zero-config Express support, Node 22.x.
+- Storage: reports live in one private JSON blob in the store winnow-reports. Every write names the ETag it read, so concurrent writes retry instead of overwriting each other.
+- Deploys: the GitHub repo is connected, so a push to main redeploys production.
+- Root URL: it redirects to /index.html, because Vercel sends rewrites to the function and ignores express.static.
+- Self's SDK: it is imported after @noble/ed25519 is seeded into the require cache, because Vercel's module loader cannot require() an ES module.
+- Status code: the verifier's own Express middleware answers unverified agents with 401, so PLAN step 2 now says 401, not 403.
+Alternatives:
+- Railway, Fly or Render: CLIs not installed, and each needs a new account.
+- A database from the Vercel Marketplace: a third-party account to create.
+- One blob per event: more reads per request.
+- Bundling the server with esbuild: a build step. Kept as the fallback if the cache seeding breaks.
+Consequences:
+- Every request reads the whole report file. That is fine for a demo; past a few hundred reports, use a database.
+- Production URL: https://winnow-blush.vercel.app.
+- Vercel holds X402_API_KEY, TEAM_TOKEN and the Blob token. The refund session joins after the first grant (I-009).
+
+## D-009: Gates move by about a day
+Date (UTC): 2026-12-04T21:42Z
+Status: accepted (agent; proposed to the human at 21:09Z, who replied with the next steps and no objection)
+Context: No session ran between 2026-12-02T14:50Z and 2026-12-04T21:09Z, so the tracer bullet gate (Thu 3 Dec 12:00Z) passed with no code, and the freeze gate was 12 hours away.
+Decision: Feature freeze Sun 6 Dec 06:00Z, video recorded Sun 6 Dec 15:00Z, submitted Sun 6 Dec 21:00Z. The organizer's deadline stays Mon 7 Dec 09:00Z.
+Alternatives: keep the gates (no time left to build); submit at the deadline (no buffer).
+Consequences: 12 hours of buffer instead of 24. The bot review on Fri 4 Dec is likely missed, because the project is not registered yet (I-007).

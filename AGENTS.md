@@ -40,11 +40,12 @@ This repository is the project's memory; chat history is not. Every session star
 
 | Purpose | Command |
 |---|---|
-| Install | not set yet: the stack is chosen in I-002 |
-| Run locally | not set yet (I-002) |
-| Smoke check (demo path) | not set yet (I-002): unverified agent gets 403, verified agent gets 402 then 201 after the deposit |
-| Tests | not set yet (I-002) |
-| Deploy | not set yet (I-002) |
+| Install | `npm install` (Node 22) |
+| Run locally | `npm start` serves http://localhost:3000 with reports in memory; `node --env-file=.env.local server.js` after `vercel env pull` uses the real Blob store |
+| Smoke check (demo path) | `node scripts/report.mjs https://winnow-blush.vercel.app --unverified "Title" "Body of at least 20 characters"` must print 401; with a verified agent's key name (saved in ~/.winnow/secrets.env) it prints 201 and the deposit transaction |
+| Tests | `npm test` |
+| Deploy | `git push` (Vercel builds main), or `vercel deploy --prod` |
+| Refund agent (admin PC only) | `node scripts/grant-refund-agent.mjs <site>` grants the session key; `node scripts/revoke-refund-agent.mjs` revokes it |
 
 ## Where things live
 
@@ -60,4 +61,9 @@ This repository is the project's memory; chat history is not. Every session star
 | `ops/CLOCK.md` | Deadline, gates, session log |
 | `ops/private/` | Gitignored notes that must not be public |
 | `ops/RESEARCH.md` | Event facts, rules, the today test, saturation, pick and kill list |
-| not created yet (I-002) | Application code |
+| `server.js` | Intake: Self verification, per-person limit, x402 deposit, team verdicts |
+| `store.js` | Reports in one private Vercel Blob, ETag-checked writes (memory without a token) |
+| `refund.js` | Refund agent: Altana session key, USD₮ transfer only |
+| `public/index.html` | Intake page: rules, public list, refund agent, team view |
+| `scripts/` | Reporter agent, grant and revoke of the refund agent, secrets helper |
+| `test/` | `node --test` checks |
