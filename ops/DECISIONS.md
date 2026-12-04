@@ -85,3 +85,11 @@ Context: No session ran between 2026-12-02T14:50Z and 2026-12-04T21:09Z, so the 
 Decision: Feature freeze Sun 6 Dec 06:00Z, video recorded Sun 6 Dec 15:00Z, submitted Sun 6 Dec 21:00Z. The organizer's deadline stays Mon 7 Dec 09:00Z.
 Alternatives: keep the gates (no time left to build); submit at the deadline (no buffer).
 Consequences: 12 hours of buffer instead of 24. The bot review on Fri 4 Dec is likely missed, because the project is not registered yet (I-007).
+
+## D-010: After the video, the live intake switches to real passports
+Date (UTC): 2026-12-04T23:25Z
+Status: accepted (human request; the agent set the timing)
+Context: The human wants reviewers to judge Winnow running on real passports once the mock-passport demo is recorded. D-005 kept identity on Self's test network with mock passports for the build.
+Decision: After the video gate, set SELF_NETWORK=mainnet on Vercel and redeploy. From then on, only agents registered with a real passport on Celo mainnet get in. Reports already filed keep their test-network agent IDs, so each report records the identity network it was checked on (I-015).
+Alternatives: keep the test network (reviewers can't see real-passport behavior); accept both networks (mock identities would weaken the per-person limit on the same deployment).
+Consequences: The demo agents (#118, #119) stop working on the live site; the video carries the full flow. A reviewer who wants to try it live needs their own real-passport agent and 1 USD₮. The Self track still needs our own mainnet agentId, which only a team member's real scan can give (I-012).

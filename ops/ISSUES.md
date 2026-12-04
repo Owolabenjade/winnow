@@ -19,7 +19,9 @@ If the team also uses GitHub Issues, put the GitHub number in the Title cell and
 | I-011 | Write ERC-8004 reputation for report outcomes | agent | parked | | | |
 | I-012 | Decide on a real passport scan for the Self track (optional, D-005) | human | todo | M2 | A yes or no recorded in DECISIONS before the feature freeze | |
 | I-013 | x402 facilitator API key from x402.celo.org (wallet sign-in, no gas; 100 free mainnet settlements) | agent | done | M1 | /settle accepts the key | E-008 |
-| I-014 | Fund the demo: about 30 CELO to the project wallet (the grant needs about 23.9 today, E-013; the rest pays refund fees) and 3 USD₮ to agent A (0xDD814D3099ba7AEAeD79865728758c109b2a2e41: two deposits plus a spare; agent B is blocked before paying). The faucets drip too little (E-013), so the human buys both | human | todo | M1 | celoscan shows at least 24 CELO at the project wallet and 2 USD₮ at agent A | E-013 |
+| I-014 | Fund the demo from the human's Binance: buy CELO with 5 USDT (Binance's minimum order), withdraw 30 CELO to the project wallet on the CELO network, and 5 USDT to agent A (0xDD814D3099ba7AEAeD79865728758c109b2a2e41) on the CELO network (Binance's minimum there; contract 0x4806…3d5e, the same USD₮). The grant needs about 23.9 CELO today (E-013) | human | todo | M1 | celoscan shows at least 24 CELO at the project wallet and 2 USD₮ at agent A | E-013 |
+
+| I-015 | Switch the live intake to real passports after the video (D-010): store each report's identity network so test-network agent links stay right, set SELF_NETWORK=mainnet on Vercel, redeploy, rerun the smoke check, update the page note and claim C-003 | agent | todo | M4 | The live site answers a test-network agent with 401 and /api/program shows selfNetwork mainnet | |
 
 ## Notes
 Add a `### I-00N` section only when an issue needs more than its row.
