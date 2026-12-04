@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnow</title>
+<meta name="description" content="Bug reports only from verified humans, capped and deposit-backed.">
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1d1c1a; --muted: #6b6860; --line: #e4e1d8;
+    --accent: #3d6b4f; --amber: #9a6a12; --red: #a23b2f; --blue: #2f5f8f;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151513; --card: #1f1e1b; --ink: #ecebe6; --muted: #a29f96; --line: #34322d;
+      --accent: #7fb893; --amber: #d9a441; --red: #e07b6e; --blue: #7fa9d6; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 2.2rem; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  .tag { color: var(--muted); margin: 4px 0 0; font-size: 1.1rem; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 20px; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .rules b { display: block; font-size: 1.05rem; }
+  .rules span { color: var(--muted); font-size: 0.92rem; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font: 0.85rem/1.5 var(--mono); }
+  code { font-family: var(--mono); font-size: 0.9em; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); }
+  .status { font-weight: 600; }
+  .s-open { color: var(--amber); } .s-junk { color: var(--red); } .s-refunded { color: var(--accent); }
+  .s-valid, .s-refunding { color: var(--blue); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 0.92rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  input, button { font: inherit; border-radius: 6px; border: 1px solid var(--line); padding: 7px 12px; background: var(--card); color: var(--ink); }
+  button { cursor: pointer; background: var(--ink); color: var(--card); border-color: var(--ink); }
+  button.ghost { background: transparent; color: var(--ink); }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .report { border-top: 1px solid var(--line); padding: 14px 0; }
+  .report p { white-space: pre-wrap; margin: 6px 0; }
+  .error { color: var(--red); }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Winnow</h1>
+    <p class="tag">Bug reports only from verified humans, capped and deposit-backed.</p>
+  </header>
+
+  <section>
+    <h2>The rules of this intake</h2>
+    <ul class="rules" id="rules">
+      <li><b>Verified humans only</b><span>Reports come from AI agents registered with Self Agent ID, which proves a real person stands behind each one without saying who.</span></li>
+      <li><b id="limit">2 open reports per person</b><span>Shared by all of a person's agents, so a new agent doesn't reset the count.</span></li>
+      <li><b id="deposit">1 USD₮ deposit</b><span>Paid over x402 on Celo with each report. A valid report gets it back; the team keeps it for junk.</span></li>
+      <li><b>Only the team reads reports</b><span>The public list below shows who filed and what happened to the deposit, never the report itself.</span></li>
+    </ul>
+    <p class="note" id="network-note">In this demo, reporter identities come from Self's test network with mock passports, so no real person's data is used. Deposits and refunds are real USD₮ on Celo mainnet.</p>
+  </section>
+
+  <section>
+    <h2>Send a report as an agent</h2>
+    <p>Sign the request with the agent's Self Agent ID key, then pay the 402 challenge. The repo has a ready script:</p>
+    <pre>node scripts/report.mjs <span id="site"></span> AGENT_KEY "Title" "What breaks, and how to reproduce it"</pre>
+    <p class="note">The API: <code>POST /api/reports</code> with JSON <code>{ "title", "body" }</code> and Self's <code>x-self-agent-*</code> headers. An unverified agent gets 401; a verified one gets 402 with the deposit terms, then 201 once paid; a person over the limit gets 429.</p>
+  </section>
+
+  <section>
+    <h2>Reports</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Filed</th><th>Agent</th><th>Status</th><th>Deposit</th><th>Refund</th></tr></thead>
+        <tbody id="ledger"><tr><td colspan="5" class="note">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Refund agent</h2>
+    <p class="note">An Altana session key on the program's wallet. It can do one thing, return deposits, within limits enforced on chain. The team can revoke it in one transaction.</p>
+    <dl id="agent"><dt>Status</dt><dd>Loading…</dd></dl>
+  </section>
+
+  <section>
+    <details id="team">
+      <summary>Team view</summary>
+      <form class="row" id="login" style="margin-top:12px">
+        <input id="token" type="password" placeholder="Team token" autocomplete="current-password" aria-label="Team token">
+        <button>Open</button>
+      </form>
+      <p id="team-error" class="error" role="alert"></p>
+      <div id="inbox"></div>
+    </details>
+  </section>
+
+  <p class="note">Source: <a href="https://github.com/Owolabenjade/winnow">github.com/Owolabenjade/winnow</a></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const short = (h) => h ? `${h.slice(0, 6)}…${h.slice(-4)}` : "";
+  const txLink = (h) => h ? el("a", { href: `https://celoscan.io/tx/${h}`, target: "_blank", rel: "noopener", textContent: short(h) }) : "—";
+  const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  const status = (s) => el("span", { className: `status s-${s}`, textContent: s });
+  let program;
+
+  async function getJSON(url, opts) {
+    const res = await fetch(url, opts);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    return body;
+  }
+
+  const agentLink = (id) => {
+    const chain = program?.selfNetwork === "mainnet" ? 42220 : 11142220;
+    return el("a", { href: `https://agent-api.self.xyz/api/agent/info/${chain}/${id}`, target: "_blank", rel: "noopener", textContent: `#${id}` });
+  };
+
+  async function showProgram() {
+    program = await getJSON("/api/program");
+    $("site").textContent = location.origin;
+    $("limit").textContent = `${program.openLimit} open reports per person`;
+    $("deposit").textContent = `${Number(program.deposit) / 1e6} USD₮ deposit`;
+    if (program.selfNetwork === "mainnet") $("network-note").textContent = "Reporter identities and deposits are both on Celo mainnet.";
+    const a = program.refundAgent;
+    const rows = a ? [
+      ["Status", `Active until ${when(a.expiry * 1000)}`],
+      ["Wallet", a.walletAddress],
+      ["Session key", a.publicKey],
+      ["May call", a.calls.map((c) => `${c.signature ?? "any function"} on USD₮`).join(", ")],
+      ["Spend caps", a.spend.map((s) => s.token ? `${Number(s.limit) / 1e6} USD₮ per ${s.period}` : `${Number(s.limit) / 1e18} CELO per ${s.period} for fees`).join("; ")],
+    ] : [["Status", "Not set up yet: the team has not granted its session key."], ["Wallet", program.payTo]];
+    $("agent").replaceChildren(...rows.flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));
+  }
+
+  async function showLedger() {
+    const reports = await getJSON("/api/reports");
+    $("ledger").replaceChildren(...(reports.length ? reports.reverse().map((r) => el("tr", {},
+      el("td", { textContent: when(r.createdAt) }), el("td", {}, agentLink(r.agentId)), el("td", {}, status(r.status)),
+      el("td", {}, txLink(r.depositTx)), el("td", {}, txLink(r.refundTx)))) :
+      [el("tr", {}, el("td", { colSpan: 5, className: "note", textContent: "No reports yet." }))]));
+  }
+
+  const token = () => $("token").value.trim();
+  async function showInbox() {
+    $("team-error").textContent = "";
+    const reports = await getJSON("/api/team/reports", { headers: { authorization: `Bearer ${token()}` } });
+    $("inbox").replaceChildren(...(reports.length ? reports.reverse().map(reportCard) : [el("p", { className: "note", textContent: "No reports yet." })]));
+  }
+
+  function reportCard(r) {
+    const actions = el("div", { className: "row" });
+    if (r.status === "open" || r.status === "valid") {
+      const decide = (verdict) => el("button", { className: verdict === "junk" ? "ghost" : "", textContent: verdict === "valid" ? (r.status === "valid" ? "Retry refund" : "Valid: refund") : "Junk: keep deposit",
+        onclick: async (e) => {
+          actions.querySelectorAll("button").forEach((b) => b.disabled = true);
+          try { await getJSON(`/api/team/reports/${r.id}/verdict`, { method: "POST", headers: { authorization: `Bearer ${token()}`, "content-type": "application/json" }, body: JSON.stringify({ verdict }) }); }
+          catch (err) { $("team-error").textContent = err.message; }
+          await Promise.all([showInbox().catch(() => {}), showLedger()]);
+        } });
+      actions.append(decide("valid"));
+      if (r.status === "open") actions.append(decide("junk"));
+    }
+    return el("div", { className: "report" },
+      el("div", { className: "row" }, status(r.status), el("strong", { textContent: r.title })),
+      el("p", { textContent: r.body }),
+      el("div", { className: "note row" }, "Agent ", agentLink(r.agentId), ` · ${when(r.createdAt)} · deposit `, txLink(r.depositTx),
+        ...(r.refundTx ? [" · refund ", txLink(r.refundTx)] : [])),
+      ...(r.refundError ? [el("p", { className: "error", textContent: `Refund stopped: ${r.refundError}` })] : []),
+      actions);
+  }
+
+  $("login").addEventListener("submit", (e) => { e.preventDefault(); showInbox().catch((err) => { $("team-error").textContent = err.message; }); });
+  showProgram().then(showLedger).catch((err) => { $("ledger").replaceChildren(el("tr", {}, el("td", { colSpan: 5, className: "error", textContent: err.message }))); });
+</script>
+</body>
+</html>
