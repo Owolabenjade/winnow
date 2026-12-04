@@ -104,3 +104,12 @@ Method: `self-agent register init --mode wallet-free --network testnet --ttl-min
 Result: agent A 0xDD814D3099ba7AEAeD79865728758c109b2a2e41 and agent B 0xF2231cDD6e799A2F6CA86D9f116036e890F5f619. Every disclosure is off: minimumAge 0, and ofac, nationality, name, date_of_birth, gender and issuing_state false. Endpoint staging_celo. Links valid until 2026-12-05T09:40Z. `register wait` runs in the background for both
 Label: OBSERVED
 Limits: nothing is registered until the human scans; the agent keys exist only in .self/ on this PC
+
+## E-011: A Self-verified test agent passes the gate on the live site and gets the deposit challenge
+Date (UTC): 2026-12-04T22:46Z
+Commit: c80c686 (live deployment)
+Environment: Self app with a mock document; Celo Sepolia registry; https://winnow-blush.vercel.app
+Method: the human scanned agent A's QR link with a mock passport; the background `self-agent register wait` returned; `register export --out-key` wrote the key, which a script moved into ~/.winnow/secrets.env as REPORTER_A_KEY without printing it. GET agent-api.self.xyz/api/agent/info/11142220/118. Then one POST /api/reports signed with SelfAgent.fetch and no x402 wrapper, so no payment could be attached
+Result: stage onchain_verified, agentId 118, address 0xDD814D3099ba7AEAeD79865728758c109b2a2e41. The Self API shows isVerified true, hasHumanProof true, strength "passport", proof valid until 2027-12-04, credentials nationality null, olderThan 0, ofac all false. The live site answered 402 with exact, eip155:42220, amount 1000000, asset USD₮ and payTo 0x75f0…3AE2. So the Self signature checks out on Vercel with the body intact, the per-person count passes, and the deposit route answers
+Label: OBSERVED
+Limits: no deposit paid yet: agent A holds no USD₮, and the wallet is not yet saved in Loops House (I-003); agent B is not registered yet
